@@ -20,6 +20,9 @@
   a:hover{color:#8f4526}
   a.nav{color:#4a443c}
   a.nav:hover{color:#B85C38}
+  /* The usual hero is hidden while the Christmas appeal is on the page; it returns once the appeal removes itself on 7 Jan */
+  #xmas-appeal ~ #main-hero{display:none !important}
+  @media (max-width:760px){#xmas-appeal > div:first-child{padding:44px 20px !important}}
   @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-10px)}}
 </style>
 </head>
@@ -40,7 +43,48 @@
     </div>
   </div>
 
-  <div class="m-stack" style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:66px 44px 60px;align-items:center">
+  <!-- CHRISTMAS APPEAL: hides itself automatically from 7 January 2027 (Sydney time). Delete this block afterwards. -->
+  <section id="xmas-appeal" class="m-stack" style="display:grid;grid-template-columns:1.4fr 1fr;background:#F5EFE3;border-bottom:1px solid rgba(38,34,29,.1);overflow:hidden">
+    <div style="position:relative;padding:96px 44px 96px max(44px,calc((100vw - 1200px)/2 + 44px));display:flex;align-items:center">
+      <svg aria-hidden="true" width="340" height="340" viewBox="0 0 340 340" style="position:absolute;left:-150px;bottom:-140px;pointer-events:none">
+        <circle cx="170" cy="170" r="168" fill="none" stroke="#E3C9B4" stroke-width="1.5"/>
+        <circle cx="170" cy="170" r="110" fill="none" stroke="#E3C9B4" stroke-width="1.5"/>
+        <circle cx="170" cy="170" r="34" fill="#EBD3C2"/>
+      </svg>
+      <div style="position:relative;max-width:640px">
+        <div style="font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B85C38;margin-bottom:18px">Our Christmas appeal</div>
+        <h1 style="font-family:'Spectral',serif;font-weight:500;font-size:60px;line-height:1.04;letter-spacing:-.02em;margin:0 0 22px;text-wrap:balance">This Christmas, give something made with care.</h1>
+        <p style="font-family:'Spectral',serif;font-style:italic;font-size:22px;line-height:1.45;color:#B85C38;margin:0 0 30px;text-wrap:pretty">The most thoughtful gift on your list won't fit under the tree.</p>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:32px">
+          <a href="donate.html" style="background:#B85C38;color:#fff;padding:14px 26px;border-radius:100px;font-weight:600;font-size:15.5px;border:1.5px solid #B85C38">Donate</a>
+          <a href="https://claypool.com.au/" target="_blank" rel="noopener" style="color:#B85C38;padding:14px 26px;border-radius:100px;font-weight:600;font-size:15.5px;border:1.5px solid #B85C38">Shop the ceramics</a>
+        </div>
+        <div style="background:#FBF8F1;border:1px solid rgba(38,34,29,.1);border-radius:12px;padding:16px 20px">
+          <div style="font-family:'Spectral',serif;font-weight:500;font-size:19px;margin-bottom:4px">Made by hand. Made with care. Made to give.</div>
+          <div style="font-size:14.5px;line-height:1.5;color:#524b42">Give a one-of-a-kind ceramic from Claypool. Every sale funds more packs.</div>
+        </div>
+      </div>
+    </div>
+    <div class="m-hide" style="position:relative;display:flex;flex-direction:column;min-height:560px">
+      <img src="img/hero-packs.jpg" alt="Three Klaire Packs boxes stacked with terracotta, olive and peach bands" style="flex:1;width:100%;min-height:0;object-fit:cover;display:block">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;background:#26221D;color:#F5EFE3;padding:18px 28px;font-size:14px">
+        <span style="font-weight:600">Welcome · Steady · Onward</span>
+        <span style="font-family:'Spectral',serif;font-style:italic;font-size:16px">In honour of Klaire.</span>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      // Hide the appeal from 7 Jan 2027, 00:00 Sydney time (AEDT, UTC+11)
+      if (Date.now() >= Date.UTC(2027, 0, 6, 13, 0, 0)) {
+        var el = document.getElementById('xmas-appeal');
+        if (el) el.remove();
+      }
+    })();
+  </script>
+  <!-- /CHRISTMAS APPEAL -->
+
+  <div id="main-hero" class="m-stack" style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:66px 44px 60px;align-items:center">
     <div style="max-width:560px">
       <div style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#B85C38;margin-bottom:22px"><span style="width: 22px; height: 1.5px; background: rgb(184, 92, 56);"></span>Made WITH CARE</div>
       <h1 style="font-family:'Spectral',serif;font-weight:500;font-size:60px;line-height:1.02;letter-spacing:-.02em;margin:0 0 22px;text-wrap:pretty">Care packages for people in recovery.</h1>
