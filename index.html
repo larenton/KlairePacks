@@ -20,6 +20,8 @@
   a:hover{color:#8f4526}
   a.nav{color:#4a443c}
   a.nav:hover{color:#B85C38}
+  /* The usual hero is hidden while the Christmas appeal is on the page; it returns once the appeal removes itself on 7 Jan */
+  #xmas-appeal ~ #main-hero{display:none !important}
   @media (max-width:760px){#xmas-appeal > div:first-child{padding:44px 20px !important}}
   @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-10px)}}
 </style>
@@ -82,7 +84,7 @@
   </script>
   <!-- /CHRISTMAS APPEAL -->
 
-  <div class="m-stack" style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:66px 44px 60px;align-items:center">
+  <div id="main-hero" class="m-stack" style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:66px 44px 60px;align-items:center">
     <div style="max-width:560px">
       <div style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#B85C38;margin-bottom:22px"><span style="width: 22px; height: 1.5px; background: rgb(184, 92, 56);"></span>Made WITH CARE</div>
       <h1 style="font-family:'Spectral',serif;font-weight:500;font-size:60px;line-height:1.02;letter-spacing:-.02em;margin:0 0 22px;text-wrap:pretty">Care packages for people in recovery.</h1>
