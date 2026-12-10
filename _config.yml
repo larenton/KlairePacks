@@ -1,0 +1,14 @@
+# GitHub Pages build settings for klairepacks.org.
+#
+# Everything listed under `exclude` stays in this repository but is NOT
+# published on the website. Put internal notes, editor/runtime files and
+# working uploads here so they can't be browsed at klairepacks.org/<file>.
+exclude:
+  - README.md
+  - github.md
+  - support.js
+  - uploads
+  - "*.dc.html"
+  - brand/print/README.md
+  - img/supporters/README.md
+  - img/centres/README.md
