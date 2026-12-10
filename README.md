@@ -34,3 +34,10 @@ Push these files to the repository root (or a `docs/` folder) and enable Pages o
 
 - Donation and sponsorship forms are Zeffy embeds; they load from zeffy.com and need a live domain to render.
 - The Transparency page embeds a Google Sheet, which must be shared as "Anyone with the link — Viewer".
+
+## Security housekeeping
+
+- **What gets published.** `_config.yml` lists files that stay in this repo but are not published on klairepacks.org (this README, `github.md`, `uploads/`, `*.dc.html`, the folder READMEs). Add anything internal to that list.
+- **Security policy (CSP).** Pages without a Zeffy form carry a `Content-Security-Policy` meta tag near the top of `<head>`. It lists the only outside sites the page may load from: Google Fonts and, for the Transparency sheet, docs.google.com. If you add a new embed (video, map, analytics, another form) and it doesn't show up, add its site to that tag. The Zeffy pages (Donate, Sponsor, Order, Run) deliberately have no CSP, because Zeffy's embed loads resources we can't pin down.
+- **Photos.** Phone photos carry GPS location in their metadata. Strip it before adding a photo here, for example by exporting with location turned off, or with `exiftool -all= -tagsfromfile @ -icc_profile photo.jpg`.
+- **Private pages.** `order.html` and `thank-you.html` are marked `noindex`. This keeps them out of search results, but it doesn't make them secret, because this repository is public.
